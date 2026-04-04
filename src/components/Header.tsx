@@ -11,7 +11,7 @@ interface HeaderProps {
   onRefresh?: () => void;
 }
 
-const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme }: HeaderProps) => (
+const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme, onRefresh }: HeaderProps) => (
   <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5">
     <div>
       <h2 className="text-2xl font-bold text-foreground">
