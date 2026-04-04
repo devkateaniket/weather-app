@@ -1,4 +1,4 @@
-import { Moon, Sun, RefreshCw, User } from "lucide-react";
+import { Moon, Sun, RefreshCw, User, MapPin } from "lucide-react";
 
 interface HeaderProps {
   city: string;
@@ -9,9 +9,11 @@ interface HeaderProps {
   isDark: boolean;
   onToggleTheme: () => void;
   onRefresh?: () => void;
+  onUseMyLocation?: () => void;
+  isGpsLocation?: boolean;
 }
 
-const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme, onRefresh }: HeaderProps) => (
+const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme, onRefresh, onUseMyLocation, isGpsLocation }: HeaderProps) => (
   <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5">
     <div>
       <h2 className="text-2xl font-bold text-foreground">
@@ -20,6 +22,20 @@ const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme
       <p className="text-sm text-muted-foreground">{date}</p>
     </div>
     <div className="flex items-center gap-2">
+      <button
+        onClick={onUseMyLocation}
+        className={`glass-card rounded-xl p-2.5 transition-all relative group ${
+          isGpsLocation
+            ? "text-primary glow-sm"
+            : "text-muted-foreground hover:text-primary"
+        }`}
+        title="Use my location"
+      >
+        <MapPin size={18} />
+        {isGpsLocation && (
+          <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+        )}
+      </button>
       <div className="glass-card rounded-xl flex overflow-hidden">
         <button
           onClick={() => unit !== "C" && onToggleUnit()}
@@ -56,3 +72,4 @@ const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme
 );
 
 export default Header;
+

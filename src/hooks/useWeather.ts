@@ -12,6 +12,7 @@ export function useWeatherData(city: string) {
   return useQuery({
     queryKey: ["weather", city],
     queryFn: () => fetchForecast(city, 7),
+    enabled: !!city,
     staleTime: 5 * 60 * 1000, // 5 min cache
     retry: 2,
     select: (data) => ({
