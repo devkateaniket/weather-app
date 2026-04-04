@@ -35,6 +35,24 @@ const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, uni
         />
       </div>
 
+      {searchResults.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Search Results</p>
+          {searchResults.map((r) => (
+            <button
+              key={r.name + r.country}
+              onClick={() => onSelectLocation(r.name)}
+              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-secondary transition-all text-left"
+            >
+              <div>
+                <p className="text-sm font-medium text-foreground">{r.name}</p>
+                <p className="text-xs text-muted-foreground">{r.country}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+
       <div>
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
           Saved Locations

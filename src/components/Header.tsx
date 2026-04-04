@@ -38,7 +38,7 @@ const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme
           °F
         </button>
       </div>
-      <button className="glass-card rounded-xl p-2.5 text-primary hover:glow-sm transition-all" title="Refresh">
+      <button onClick={onRefresh} className="glass-card rounded-xl p-2.5 text-primary hover:glow-sm transition-all" title="Refresh">
         <RefreshCw size={18} />
       </button>
       <button
