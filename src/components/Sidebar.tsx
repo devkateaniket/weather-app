@@ -8,6 +8,7 @@ interface SidebarProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   unit: "C" | "F";
+  searchResults?: { name: string; country: string }[];
 }
 
 const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, unit }: SidebarProps) => {
