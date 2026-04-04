@@ -11,7 +11,7 @@ interface SidebarProps {
   searchResults?: { name: string; country: string }[];
 }
 
-const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, unit }: SidebarProps) => {
+const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, unit, searchResults = [] }: SidebarProps) => {
   const convertTemp = (temp: number) => unit === "F" ? Math.round(temp * 9 / 5 + 32) : temp;
 
   return (
