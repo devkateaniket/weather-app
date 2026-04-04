@@ -8,6 +8,7 @@ interface HeaderProps {
   onToggleUnit: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  onRefresh?: () => void;
 }
 
 const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme }: HeaderProps) => (
