@@ -8,9 +8,10 @@ interface HeaderProps {
   onToggleUnit: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  onRefresh?: () => void;
 }
 
-const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme }: HeaderProps) => (
+const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme, onRefresh }: HeaderProps) => (
   <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5">
     <div>
       <h2 className="text-2xl font-bold text-foreground">
@@ -37,7 +38,7 @@ const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme
           °F
         </button>
       </div>
-      <button className="glass-card rounded-xl p-2.5 text-primary hover:glow-sm transition-all" title="Refresh">
+      <button onClick={onRefresh} className="glass-card rounded-xl p-2.5 text-primary hover:glow-sm transition-all" title="Refresh">
         <RefreshCw size={18} />
       </button>
       <button

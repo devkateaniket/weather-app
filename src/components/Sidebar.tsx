@@ -8,9 +8,10 @@ interface SidebarProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   unit: "C" | "F";
+  searchResults?: { name: string; country: string }[];
 }
 
-const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, unit }: SidebarProps) => {
+const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, unit, searchResults = [] }: SidebarProps) => {
   const convertTemp = (temp: number) => unit === "F" ? Math.round(temp * 9 / 5 + 32) : temp;
 
   return (
@@ -33,6 +34,24 @@ const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, uni
           className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-secondary text-foreground placeholder:text-muted-foreground text-sm border-none outline-none focus:ring-2 focus:ring-primary/30 transition-all"
         />
       </div>
+
+      {searchResults.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Search Results</p>
+          {searchResults.map((r) => (
+            <button
+              key={r.name + r.country}
+              onClick={() => onSelectLocation(r.name)}
+              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-secondary transition-all text-left"
+            >
+              <div>
+                <p className="text-sm font-medium text-foreground">{r.name}</p>
+                <p className="text-xs text-muted-foreground">{r.country}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div>
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
