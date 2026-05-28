@@ -4,15 +4,16 @@ import WeatherIcon from "./WeatherIcon";
 interface ForecastProps {
   forecast: ForecastDay[];
   unit: "C" | "F";
+  title?: string;
 }
 
-const Forecast = ({ forecast, unit }: ForecastProps) => {
+const Forecast = ({ forecast, unit, title = "Forecast" }: ForecastProps) => {
   const convert = (t: number) => unit === "F" ? Math.round(t * 9 / 5 + 32) : t;
 
   return (
     <div className="animate-fade-in-up animation-delay-200">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-lg font-bold text-foreground">7-Day Forecast</h2>
+        <h2 className="text-lg font-bold text-foreground">{title}</h2>
         <button className="text-sm text-primary font-medium hover:underline">
           Detailed Outlook &gt;
         </button>

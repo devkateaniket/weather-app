@@ -1,4 +1,6 @@
-import { Moon, Sun, RefreshCw, User, MapPin } from "lucide-react";
+import { Moon, Sun, RefreshCw, MapPin } from "lucide-react";
+import { UserAuthMenu } from "@/components/UserAuthMenu";
+import { AlertNotificationBell } from "@/components/AlertNotificationBell";
 
 interface HeaderProps {
   city: string;
@@ -64,9 +66,8 @@ const Header = ({ city, country, date, unit, onToggleUnit, isDark, onToggleTheme
       >
         {isDark ? <Sun size={18} /> : <Moon size={18} />}
       </button>
-      <div className="w-9 h-9 rounded-xl weather-gradient flex items-center justify-center">
-        <User size={18} className="text-primary-foreground" />
-      </div>
+      <AlertNotificationBell />
+      <UserAuthMenu layout="compact" />
     </div>
   </header>
 );

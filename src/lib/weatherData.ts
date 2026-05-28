@@ -1,3 +1,12 @@
+export interface AqiInfo {
+  epaIndex: number | null;
+  category: string;
+  shortLabel: string;
+  pm25: number | null;
+  pm10: number | null;
+  healthMessage: string;
+}
+
 export interface WeatherData {
   city: string;
   country: string;
@@ -15,6 +24,8 @@ export interface WeatherData {
   sunrise: string;
   sunset: string;
   rainfall: number;
+  /** Present when the API returns air quality (forecast with aqi=yes). */
+  aqi?: AqiInfo | null;
 }
 
 export interface ForecastDay {
@@ -23,6 +34,14 @@ export interface ForecastDay {
   high: number;
   low: number;
   condition: string;
+  /** Total precipitation for the day (mm), from API daily total or summed hourly. */
+  totalPrecipMm?: number;
+  /** Max wind speed for the day (km/h). */
+  maxWindKph?: number;
+  /** Average humidity (%). */
+  avgHumidity?: number;
+  /** Daily UV index when provided by the API. */
+  dailyUv?: number;
 }
 
 export interface HourlyForecast {

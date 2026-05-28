@@ -1,5 +1,5 @@
 import { WeatherData } from "@/lib/weatherData";
-import { Wind, Droplets, Sunrise, Sunset, Sun, Eye } from "lucide-react";
+import { Wind, Droplets, Sunrise, Sunset, Gauge, Eye } from "lucide-react";
 
 interface HighlightsProps {
   data: WeatherData;
@@ -31,7 +31,7 @@ const Highlights = ({ data }: HighlightsProps) => (
       <HighlightCard icon={Wind} label="Wind Status" value={`${data.windSpeed} km/h`} sublabel="9:00 AM" />
       <HighlightCard icon={Droplets} label="Humidity" value={`${data.humidity} %`} sublabel="Humidity is good" />
       <HighlightCard icon={Sunrise} label="Sunrise" value={data.sunrise} />
-      <HighlightCard icon={Sun} label="UV Index" value={`${data.uvIndex} UV`} sublabel="Moderate UV" />
+      <HighlightCard icon={Gauge} label="Pressure" value={`${Math.round(data.pressure)} mb`} sublabel="Sea level" />
       <HighlightCard icon={Eye} label="Visibility" value={`${data.visibility} km`} sublabel="9:00 AM" />
       <HighlightCard icon={Sunset} label="Sunset" value={data.sunset} />
     </div>

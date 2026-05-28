@@ -1,6 +1,10 @@
 import { Search, CloudSun } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import { cn } from "@/lib/utils";
 import { SavedLocation } from "@/lib/weatherData";
 import WeatherIcon from "./WeatherIcon";
+import { UserAuthMenu } from "@/components/UserAuthMenu";
+import { AlertNotificationBell } from "@/components/AlertNotificationBell";
 
 interface SidebarProps {
   locations: SavedLocation[];
@@ -16,13 +20,74 @@ const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, uni
 
   return (
     <aside className="w-full lg:w-64 xl:w-72 shrink-0 glass-card rounded-2xl p-5 flex flex-col gap-5 h-fit">
-      <div className="flex items-center gap-2">
-        <CloudSun className="text-primary" size={28} />
-        <h1 className="text-lg font-bold text-foreground">
-          Weather<span className="text-primary">Scope</span>{" "}
-          <span className="text-primary font-semibold">Pro</span>
-        </h1>
+      <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <CloudSun className="text-primary shrink-0" size={28} />
+          <h1 className="text-lg font-bold text-foreground truncate">
+            Weather<span className="text-primary">Scope</span>{" "}
+            <span className="text-primary font-semibold">Pro</span>
+          </h1>
+        </div>
+        <AlertNotificationBell />
       </div>
+
+      <UserAuthMenu layout="bar" />
+
+      <nav className="flex flex-col gap-1" aria-label="Features">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            cn(
+              "text-sm font-medium rounded-xl px-3 py-2 transition-colors",
+              isActive
+                ? "bg-primary/15 text-primary"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary",
+            )
+          }
+        >
+          Dashboard
+        </NavLink>
+        <NavLink
+          to="/calendar"
+          className={({ isActive }) =>
+            cn(
+              "text-sm font-medium rounded-xl px-3 py-2 transition-colors",
+              isActive
+                ? "bg-primary/15 text-primary"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary",
+            )
+          }
+        >
+          Weather calendar
+        </NavLink>
+        <NavLink
+          to="/compare"
+          className={({ isActive }) =>
+            cn(
+              "text-sm font-medium rounded-xl px-3 py-2 transition-colors",
+              isActive
+                ? "bg-primary/15 text-primary"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary",
+            )
+          }
+        >
+          Compare cities
+        </NavLink>
+        <NavLink
+          to="/profile"
+          className={({ isActive }) =>
+            cn(
+              "text-sm font-medium rounded-xl px-3 py-2 transition-colors",
+              isActive
+                ? "bg-primary/15 text-primary"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary",
+            )
+          }
+        >
+          Profile
+        </NavLink>
+      </nav>
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
@@ -41,7 +106,7 @@ const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, uni
           {searchResults.map((r) => (
             <button
               key={r.name + r.country}
-              onClick={() => onSelectLocation(r.name)}
+              onClick={() => onSelectLocation(`${r.name}, ${r.country}`)}
               className="flex items-center justify-between p-2.5 rounded-xl hover:bg-secondary transition-all text-left"
             >
               <div>
@@ -81,16 +146,6 @@ const Sidebar = ({ locations, onSelectLocation, searchQuery, onSearchChange, uni
             </button>
           ))}
         </div>
-      </div>
-
-      <div className="mt-auto glass-card rounded-xl p-4 border border-primary/20">
-        <p className="text-primary font-semibold text-sm">Upgrade to Pro</p>
-        <p className="text-xs text-muted-foreground mt-1">
-          Get detailed hurricane tracking and 30-day history.
-        </p>
-        <button className="mt-3 w-full py-2 rounded-lg weather-gradient text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity">
-          Upgrade Now
-        </button>
       </div>
     </aside>
   );
